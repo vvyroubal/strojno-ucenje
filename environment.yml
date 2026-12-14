@@ -1,0 +1,11 @@
+# Okruženje za kolegij Strojno učenje
+# Izrada:    conda env create -f environment.yml
+# Aktivacija: conda activate strojno-ucenje
+name: strojno-ucenje
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "strojno-ucenje"
+version = "0.1.0"
+description = "Pomoćne funkcije za udžbenik i vježbe iz kolegija Strojno učenje (učitavanje podataka)"
+requires-python = ">=3.12"
+dependencies = ["numpy", "pandas", "requests", "python-calamine", "scipy", "pillow"]
+
+[project.optional-dependencies]
+# Google Colab ima starije inačice; vježbe trebaju barem ove.
+colab = ["scikit-learn>=1.10", "matplotlib>=3.10"]
+
+# Javni repozitorij za studente (izvozi ga alati/izvezi_javno.py iz ovog, privatnog repozitorija).
+# generiraj_vjezbe.py studentskim verzijama dodaje ćeliju koja u Google Colabu instalira paket
+# odavde; pripremi_objavu.py web-stranicu gradi za adresu Homepage (GitHub Pages).
+[project.urls]
+Repository = "https://github.com/vvyroubal/strojno-ucenje"
+Homepage = "https://vvyroubal.github.io/strojno-ucenje"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/strojno_ucenje"]
