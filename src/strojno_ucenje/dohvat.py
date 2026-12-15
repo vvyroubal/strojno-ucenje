@@ -5,13 +5,17 @@ Uporaba (iz korijena repozitorija):
     python podaci/skripte/dohvati.py ccpp ai4i  # samo navedeni skupovi
     python podaci/skripte/dohvati.py --popis    # popis skupova, licenci i načina preuzimanja
 
-Podaci se ne spremaju u repozitorij. Arhive se raspakiraju sigurno: odbacuju se
-apsolutne putanje, putanje izvan ciljne mape i simboličke poveznice.
+Podaci se ne spremaju u repozitorij. Svaka datoteka preuzima se najprije iz zrcala
+kolegija (release "podaci-v1" javnog repozitorija), a ako ono nije dostupno, s izvorne
+adrese. Sadržaj se provjerava zbrojem SHA-256 iz kataloga, pa se promijenjena ili oštećena
+datoteka ne koristi. Arhive se raspakiraju sigurno: odbacuju se apsolutne putanje, putanje
+izvan ciljne mape i simboličke poveznice.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import io
 import sys
 import zipfile
@@ -20,7 +24,7 @@ from pathlib import Path
 import requests
 
 from strojno_ucenje import PODACI as SIROVI
-from strojno_ucenje.katalog import KATALOG, Skup
+from strojno_ucenje.katalog import KATALOG, KONTROLNI_ZBROJEVI, ZRCALO, Skup, datoteke_skupa
 ZAGLAVLJE = {"User-Agent": "strojno-ucenje-nastava/1.0"}
 
 
@@ -47,6 +51,31 @@ def sigurno_raspakiraj(arhiva: zipfile.ZipFile, cilj: Path) -> list[Path]:
     return raspakirano
 
 
+class NeispravanSadrzaj(Exception):
+    """Preuzeta datoteka nema očekivani zbroj SHA-256."""
+
+
+def preuzmi_datoteku(skup: Skup, ime: str, izvorni_url: str) -> bytes:
+    """Preuzme datoteku iz zrcala ili s izvorne adrese i provjeri njezin SHA-256."""
+    ocekivano = KONTROLNI_ZBROJEVI.get(ime)
+    adrese = ([ZRCALO + ime] if skup.zrcaliti else []) + [izvorni_url]
+    pogreske = []
+    for url in adrese:
+        print(f"  [{skup.kljuc}] preuzimam {url}")
+        try:
+            odgovor = requests.get(url, headers=ZAGLAVLJE, timeout=600)
+            odgovor.raise_for_status()
+        except requests.RequestException as greska:
+            pogreske.append(f"{url}: {greska}")
+            continue
+        zbroj = hashlib.sha256(odgovor.content).hexdigest()
+        if ocekivano and zbroj != ocekivano:
+            pogreske.append(f"{url}: SHA-256 {zbroj[:12]}… umjesto {ocekivano[:12]}…")
+            continue
+        return odgovor.content
+    raise NeispravanSadrzaj(f"{ime} nije dostupna s ispravnim sadržajem:\n      " + "\n      ".join(pogreske))
+
+
 def dohvati(skup: Skup, prisilno: bool = False) -> bool:
     mapa = SIROVI / skup.kljuc
     if skup.url is None and not skup.zasebne:
@@ -59,19 +88,17 @@ def dohvati(skup: Skup, prisilno: bool = False) -> bool:
         return True
     mapa.mkdir(parents=True, exist_ok=True)
     if skup.url:
-        print(f"  [{skup.kljuc}] preuzimam {skup.url}")
-        odgovor = requests.get(skup.url, headers=ZAGLAVLJE, timeout=600)
-        odgovor.raise_for_status()
-        with zipfile.ZipFile(io.BytesIO(odgovor.content)) as arhiva:
+        (ime, url), = datoteke_skupa(skup)
+        with zipfile.ZipFile(io.BytesIO(preuzmi_datoteku(skup, ime, url))) as arhiva:
             datoteke = sigurno_raspakiraj(arhiva, mapa)
     else:
+        # sve datoteke najprije u memoriju, kako neuspjeh ne bi ostavio djelomičan skup
+        sadrzaji = [(Path(naziv).name, preuzmi_datoteku(skup, ime, url))
+                    for (naziv, _), (ime, url) in zip(skup.zasebne, datoteke_skupa(skup))]
         datoteke = []
-        for naziv, url in skup.zasebne:
-            print(f"  [{skup.kljuc}] preuzimam {url}")
-            odgovor = requests.get(url, headers=ZAGLAVLJE, timeout=300)
-            odgovor.raise_for_status()
-            (mapa / Path(naziv).name).write_bytes(odgovor.content)
-            datoteke.append(mapa / Path(naziv).name)
+        for naziv, sadrzaj in sadrzaji:
+            (mapa / naziv).write_bytes(sadrzaj)
+            datoteke.append(mapa / naziv)
     (mapa / "IZVOR.txt").write_text(
         f"{skup.naziv}\nIzvor: {skup.stranica}\nLicenca: {skup.licenca}\nCitat: {skup.citat}\n",
         encoding="utf-8",
@@ -104,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     for skup in odabrani:
         try:
             dohvati(skup, args.prisilno)
-        except (requests.RequestException, zipfile.BadZipFile) as greska:
+        except (requests.RequestException, zipfile.BadZipFile, NeispravanSadrzaj) as greska:
             print(f"  [{skup.kljuc}] POGREŠKA: {greska}", file=sys.stderr)
             neuspjeli.append(skup.kljuc)
     return 1 if neuspjeli else 0
