@@ -136,7 +136,7 @@ KATALOG: dict[str, Skup] = {s.kljuc: s for s in [
         zrcaliti=False,
         zasebne=tuple((f"{n}.mat", f"https://engineering.case.edu/sites/default/files/{n}.mat")
                       for n in (97, 98, 99, 100, 105, 118, 130, 209, 222, 234)),
-        napomena="Odabrane datoteke pogonske strane (12 kHz): ispravan ležaj pri opterećenju 0–3 HP (97–100) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP.",
+        napomena="Odabrane datoteke pogonske strane: ispravan ležaj pri opterećenju 0–3 HP (97–100, uzorkovano s 48 kHz; `ucitaj_cwru` preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP.",
     ),
     Skup(
         kljuc="kolektor",

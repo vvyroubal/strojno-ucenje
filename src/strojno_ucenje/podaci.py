@@ -281,7 +281,14 @@ def ucitaj_kolektor(visina: int = 256, sirina: int = 96):
 # --- CWRU ležajevi (vježba 8, poglavlje 15) ---------------------------------
 
 FREKVENCIJA_CWRU = 12_000
-"""Frekvencija uzorkovanja svih odabranih CWRU snimki [Hz]."""
+"""Frekvencija uzorkovanja signala koje vraća ``ucitaj_cwru`` [Hz].
+
+Snimke kvarova izvorno su uzorkovane s 12 kHz, a snimke ispravnog ležaja
+(97–100) s 48 kHz. ``ucitaj_cwru`` ispravne snimke preuzorkuje na 12 kHz, pa svi
+signali imaju istu frekvenciju uzorkovanja.
+"""
+
+_IZVORNA_FREKVENCIJA_ISPRAVNIH = 48_000
 
 SNIMKE_CWRU = pd.DataFrame(
     [
@@ -309,11 +316,17 @@ def ucitaj_cwru(snimka: int):
 
     ``snimka`` je broj iz ``SNIMKE_CWRU`` (npr. 97 = ispravan ležaj, 105 =
     kvar unutarnjeg prstena). Vraća NumPy niz ubrzanja [g] uzorkovan s
-    ``FREKVENCIJA_CWRU`` Hz (oko 10 s za kvarove, 20–40 s za ispravan ležaj).
+    ``FREKVENCIJA_CWRU`` Hz (oko 10 s, za snimku 97 oko 5 s). Snimke ispravnog
+    ležaja izvorno su uzorkovane s 48 kHz i ovdje se preuzorkuju na 12 kHz
+    (``scipy.signal.resample_poly`` s antialiasing filtrom).
     """
     from scipy.io import loadmat
+    from scipy.signal import resample_poly
 
     if snimka not in set(SNIMKE_CWRU["snimka"]):
         raise ValueError(f"snimka {snimka} nije preuzeta; dostupne: {list(SNIMKE_CWRU['snimka'])}")
     sadrzaj = loadmat(_mapa("cwru") / f"{snimka}.mat")
-    return sadrzaj[f"X{snimka:03d}_DE_time"].ravel()
+    signal = sadrzaj[f"X{snimka:03d}_DE_time"].ravel()
+    if snimka in (97, 98, 99, 100):
+        signal = resample_poly(signal, FREKVENCIJA_CWRU, _IZVORNA_FREKVENCIJA_ISPRAVNIH)
+    return signal

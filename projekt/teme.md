@@ -94,7 +94,7 @@ podaci = pd.concat(dijelovi, ignore_index=True)
 
 **Inženjerski kontekst.** Kotrljajući ležajevi jedan su od najčešćih uzroka zastoja rotacijskih strojeva. Vibracijska dijagnostika ne pita samo „je li ležaj oštećen”, nego i „što je oštećeno”: unutarnji prsten, vanjski prsten ili kotrljajuće tijelo. O odgovoru ovise hitnost i opseg popravka.
 
-**Podaci.** *CWRU Bearing Data* (Case Western Reserve University Bearing Data Center), ključ `cwru`. Licenca nije izričito navedena; podaci su javno objavljeni za istraživanje i **obavezno se citiraju**. Paket sadrži deset snimki akcelerometra na pogonskoj strani motora (12 kHz, ležaj SKF 6205): ispravan ležaj pri opterećenju 0–3 HP (snimke 97–100, 20–40 s) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP (po oko 10 s). Popis snimki s oznakama je tablica `SNIMKE_CWRU`, a signal jedne snimke daje funkcija `ucitaj_cwru`:
+**Podaci.** *CWRU Bearing Data* (Case Western Reserve University Bearing Data Center), ključ `cwru`. Licenca nije izričito navedena; podaci su javno objavljeni za istraživanje i **obavezno se citiraju**. Paket sadrži deset snimki akcelerometra na pogonskoj strani motora (12 kHz, ležaj SKF 6205): ispravan ležaj pri opterećenju 0–3 HP (snimke 97–100, 5–10 s; izvorno uzorkovane s 48 kHz, `ucitaj_cwru` ih preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP (po oko 10 s). Popis snimki s oznakama je tablica `SNIMKE_CWRU`, a signal jedne snimke daje funkcija `ucitaj_cwru`:
 
 ```python
 from strojno_ucenje.podaci import SNIMKE_CWRU, FREKVENCIJA_CWRU, ucitaj_cwru
@@ -113,7 +113,8 @@ SNIMKE_CWRU                    # snimka, stanje, promjer_ostecenja_in, opterecen
 
 - Susjedni prozori iste snimke gotovo su jednaki. Slučajna podjela prozora daje točnost blizu 100 % koja ne govori ništa o novom ležaju.
 - Za svaki kvar postoji samo jedna snimka po promjeru oštećenja, pa model lako nauči „prepoznati snimku” umjesto kvara. Recite to otvoreno u ograničenjima.
-- Ispravnih prozora je nekoliko puta više nego prozora svakog kvara; točnost zato nije dobra metrika.
+- Ispravnih prozora je gotovo dvostruko više nego prozora svakog kvara; točnost zato nije dobra metrika.
+- Snimke ispravnog ležaja na izvornoj stranici uzorkovane su s 48 kHz, a snimke kvarova s 12 kHz. Ako dodatne snimke učitavate sami (`scipy.io.loadmat`), provjerite frekvenciju uzorkovanja i po potrebi preuzorkujte (`scipy.signal.resample_poly`); inače model razlikuje frekvencije uzorkovanja, a ne stanja ležaja.
 - Tema se oslanja na primjer dijagnostike ležaja iz poglavlja 8; ponavljanje tog primjera nije dovoljno. Projekt mora odgovoriti na vlastito pitanje (npr. frekvencijske značajke, generalizacija na drugu veličinu oštećenja).
 - Preklapajući prozori u učenju i testu (ako ih koristite) dijele uzorke signala.
 
