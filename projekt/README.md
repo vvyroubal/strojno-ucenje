@@ -18,9 +18,9 @@ Projekt provjerava tri ishoda kolegija:
 
 | Ishod | Opis | Bodovi |
 |---|---|---|
-| I4 | vrednovati i usporediti modele primjerenim metrikama i postupcima validacije | 5 |
-| I5 | odabrati algoritam za zadani problem i obrazložiti odabir | 10 |
-| I6 | provesti cjelokupan proces strojnog učenja na inženjerskom problemu i protumačiti rezultat | 15 |
+| I4 | vrednovati modele i usporediti ih odgovarajućim metrikama | 5 |
+| I5 | odabrati prikladan algoritam za zadani problem i obrazložiti izbor | 10 |
+| I6 | provesti cjelokupan proces strojnog učenja na inženjerskom problemu | 15 |
 
 Raspodjela bodova po kriterijima i ishodima je u [rubrici](rubrika.md).
 
@@ -97,4 +97,4 @@ Rubrika za svaki kriterij opisuje razine odlično, dobro, dovoljno i nedovoljno.
 | [predlozak-izvjestaja.md](predlozak-izvjestaja.md) | predložak izvještaja o modelu s uputama za svaki odjeljak |
 | [predlozak-biljeznice.ipynb](predlozak-biljeznice.ipynb) | početna bilježnica s odjeljcima koji prate izvještaj |
 
-Prije početka ponovite [poglavlje 10](../book/poglavlja/10-odabir-modela.md) (odabir modela i izvještaj o modelu) i kontrolnu listu cjelokupnog procesa iz [poglavlja 15](../book/poglavlja/15-anomalije.md#cjelokupni-proces-kontrolna-lista).
+Prije početka ponovite [poglavlje 10](../book/poglavlja/10-odabir-modela.md) (odabir modela i izvještaj o modelu) i [kontrolnu listu projekta](../book/dodaci/f-pregled-metoda.md#kontrolna-lista-projekta) u dodatku F. Ista lista, primijenjena na primjeru, zatvara [poglavlje 15](../book/poglavlja/15-anomalije.md#cjelokupni-proces-kontrolna-lista).

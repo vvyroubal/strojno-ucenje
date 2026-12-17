@@ -118,7 +118,7 @@ SNIMKE_CWRU                    # snimka, stanje, promjer_ostecenja_in, opterecen
 - Tema se oslanja na primjer dijagnostike ležaja iz poglavlja 8; ponavljanje tog primjera nije dovoljno. Projekt mora odgovoriti na vlastito pitanje (npr. frekvencijske značajke, generalizacija na drugu veličinu oštećenja).
 - Preklapajući prozori u učenju i testu (ako ih koristite) dijele uzorke signala.
 
-**Poglavlja udžbenika:** [7](../book/poglavlja/07-stabla-odlucivanja.md), [8](../book/poglavlja/08-ansambli.md) (primjer dijagnostike ležaja), [9](../book/poglavlja/09-svm.md), [10](../book/poglavlja/10-odabir-modela.md), [15](../book/poglavlja/15-anomalije.md) (izdvajanje značajki).
+**Poglavlja udžbenika:** [7](../book/poglavlja/07-stabla-odlucivanja.md), [8](../book/poglavlja/08-ansambli.md) (primjer dijagnostike ležaja), [9](../book/poglavlja/09-svm.md), [10](../book/poglavlja/10-odabir-modela.md), [15](../book/poglavlja/15-anomalije.md) (izdvajanje značajki; odjeljak „Značajke vibracijskog signala” pročitajte unaprijed, jer se poglavlje 15 po rasporedu obrađuje tek nakon predaje).
 
 ---
 
@@ -147,7 +147,7 @@ podaci = ucitaj_ai4i()
 - Prag odabran na testnom skupu čini konačnu procjenu optimističnom.
 - `kvaliteta` je poredana kategorija (L < M < H); kodirajte je svjesno i unutar cjevovoda.
 
-**Poglavlja udžbenika:** [2](../book/poglavlja/02-priprema-podataka.md), [5](../book/poglavlja/05-logisticka-regresija.md), [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [13](../book/poglavlja/13-neuronske-mreze.md).
+**Poglavlja udžbenika:** [2](../book/poglavlja/02-priprema-podataka.md), [5](../book/poglavlja/05-logisticka-regresija.md), [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [13](../book/poglavlja/13-neuronske-mreze.md) (neobavezno; obrađuje se u 13. tjednu).
 
 ---
 
@@ -275,6 +275,8 @@ X, y, grupe = ucitaj_kolektor(visina=256, sirina=96)
 
 **Poglavlja udžbenika:** [10](../book/poglavlja/10-odabir-modela.md), [13](../book/poglavlja/13-neuronske-mreze.md), [14](../book/poglavlja/14-cnn.md) (primjer na skupu KolektorSDD).
 
+**Raspored.** Tema se oslanja na poglavlja 13 i 14, koja se po rasporedu obrađuju u 13. i 14. tjednu, a projekt se predaje u 14. tjednu. Ako odaberete ovu temu, oba poglavlja i vježbe 13 i 14 pročitajte i riješite unaprijed, odmah nakon odabira teme.
+
 ---
 
 ## Tema 8. Rano otkrivanje kvara ležaja detekcijom anomalija
@@ -305,6 +307,8 @@ signal = ucitaj_cwru(97)
 - Ova tema se oslanja na primjer iz poglavlja 15; ponavljanje tog primjera nije dovoljno. Projekt mora odgovoriti na vlastito pitanje (npr. generalizacija, pravilo potvrde, cijena pogreške).
 
 **Poglavlja udžbenika:** [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [12](../book/poglavlja/12-pca.md), [13](../book/poglavlja/13-neuronske-mreze.md), [15](../book/poglavlja/15-anomalije.md).
+
+**Raspored.** Tema se oslanja na poglavlje 15, koje se po rasporedu obrađuje u 15. tjednu, nakon predaje projekta, te na poglavlje 13 (autoenkoder). Ako odaberete ovu temu, poglavlje 15 i vježbu 15 pročitajte i riješite unaprijed, odmah nakon odabira teme.
 
 ---
 
@@ -376,4 +380,4 @@ Možete predložiti vlastiti problem, npr. iz stručne prakse, završnog rada il
 
 Dobri izvori javnih podataka: UCI Machine Learning Repository, NASA i PHM Society (prognostika), Zenodo, Kaggle (pazite na licencu i porijeklo podataka), otvoreni podaci operatora prijenosnog sustava i proizvođača opreme.
 
-**Poglavlja udžbenika:** [1](../book/poglavlja/01-uvod.md) (proces strojnog učenja), [10](../book/poglavlja/10-odabir-modela.md), [15](../book/poglavlja/15-anomalije.md) (kontrolna lista cjelokupnog procesa).
+**Poglavlja udžbenika:** [1](../book/poglavlja/01-uvod.md) (proces strojnog učenja), [10](../book/poglavlja/10-odabir-modela.md), [F](../book/dodaci/f-pregled-metoda.md#kontrolna-lista-projekta) (kontrolna lista projekta).
