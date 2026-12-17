@@ -1,0 +1,78 @@
+/* User Provided Stylesheet */
+
+/* Vizualni identitet Veleučilišta u Karlovcu (knjiga grafičkih standarda):
+   Pantone 235 C (bordo) i 124 C (žuta) su primarne boje; Pantone 431 C je boja Odjela strojarstva.
+   Pismo identiteta je Neue Haas Grotesk; na webu se koriste pisma iste vrste koja čitatelj ima. */
+:root {
+  --vuka-bordo: #840B55;
+  --vuka-zuta: #EAAA00;
+  --vuka-siva: #5B6770;
+}
+article h1, article h2, article h3, article h4 {
+  font-family: "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, "Nimbus Sans", Arimo, Arial, sans-serif;
+  color: var(--vuka-bordo) !important;
+}
+.dark article h1, .dark article h2, .dark article h3, .dark article h4 {
+  color: #E7A8C9 !important;
+}
+article h1 {
+  border-bottom: 3px solid var(--vuka-zuta);
+  padding-bottom: 0.2em;
+}
+article a:not(.no-underline) {
+  color: var(--vuka-bordo) !important;
+}
+.dark article a {
+  color: #F0B3D3 !important;
+}
+figcaption .caption-number, figcaption span[class*="number"] {
+  color: var(--vuka-bordo) !important;
+  font-weight: 700;
+}
+
+/* Numeracija ispisa koda po poglavljima ("Kôd 7.3"), kao u PDF-u. Broje se blokovi koda s
+   oznakom jezika; ispisi rezultata se ne broje. Oznaku poglavlja daje pravilo za trenutnu
+   stranicu (aktivna poveznica u sadržaju); pravila su usklađena s numbering.enumerator. */
+article { counter-reset: kod; }
+.myst-code:has(code[class*="language-"])::before {
+  counter-increment: kod;
+  content: "Kôd " var(--vuka-poglavlje, "") counter(kod);
+  display: block;
+  padding: 0.15rem 0.75rem;
+  font-family: "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, "Nimbus Sans", Arimo, Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--vuka-bordo);
+  border-bottom: 1px solid #e5e7eb;
+}
+.dark .myst-code:has(code[class*="language-"])::before { color: #F0B3D3; border-bottom-color: #374151; }
+/* Svaki ispis koda u vlastitom okviru (kao u PDF-u): tanki sivi rub i svijetla podloga. */
+.myst-code:has(code[class*="language-"]) {
+  border: 1px solid #A9B1B8 !important;
+  border-radius: 4px;
+  background: #F7F8F8;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+.dark .myst-code:has(code[class*="language-"]) { border-color: #4B5563 !important; background: #1F2937; }
+html:has(a[aria-current="page"][href$="/predgovor"]) { --vuka-poglavlje: "P."; }
+html:has(a[aria-current="page"][href$="/uvod"]) { --vuka-poglavlje: "1."; }
+html:has(a[aria-current="page"][href$="/priprema-podataka"]) { --vuka-poglavlje: "2."; }
+html:has(a[aria-current="page"][href$="/linearna-regresija"]) { --vuka-poglavlje: "3."; }
+html:has(a[aria-current="page"][href$="/generalizacija"]) { --vuka-poglavlje: "4."; }
+html:has(a[aria-current="page"][href$="/logisticka-regresija"]) { --vuka-poglavlje: "5."; }
+html:has(a[aria-current="page"][href$="/knn-bayes"]) { --vuka-poglavlje: "6."; }
+html:has(a[aria-current="page"][href$="/stabla-odlucivanja"]) { --vuka-poglavlje: "7."; }
+html:has(a[aria-current="page"][href$="/ansambli"]) { --vuka-poglavlje: "8."; }
+html:has(a[aria-current="page"][href$="/svm"]) { --vuka-poglavlje: "9."; }
+html:has(a[aria-current="page"][href$="/odabir-modela"]) { --vuka-poglavlje: "10."; }
+html:has(a[aria-current="page"][href$="/grupiranje"]) { --vuka-poglavlje: "11."; }
+html:has(a[aria-current="page"][href$="/pca"]) { --vuka-poglavlje: "12."; }
+html:has(a[aria-current="page"][href$="/neuronske-mreze"]) { --vuka-poglavlje: "13."; }
+html:has(a[aria-current="page"][href$="/cnn"]) { --vuka-poglavlje: "14."; }
+html:has(a[aria-current="page"][href$="/anomalije"]) { --vuka-poglavlje: "15."; }
+html:has(a[aria-current="page"][href$="/a-python"]) { --vuka-poglavlje: "A."; }
+html:has(a[aria-current="page"][href$="/b-matematika"]) { --vuka-poglavlje: "B."; }
+html:has(a[aria-current="page"][href$="/c-pojmovnik"]) { --vuka-poglavlje: "C."; }
+html:has(a[aria-current="page"][href$="/d-rjesenja"]) { --vuka-poglavlje: "D."; }
+html:has(a[aria-current="page"][href$="/e-podaci"]) { --vuka-poglavlje: "E."; }
