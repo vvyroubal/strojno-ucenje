@@ -33,7 +33,7 @@ Projekt nosi **30 bodova**. Ocjenjuje se šest kriterija; za svaki su opisane č
 |---|---|---|
 | Odlično | 6–7 | Barem tri **različite vrste** modela odabrane s razlogom (npr. linearni, stablo ili ansambl, model temeljen na udaljenosti ili jezgri, neuronska mreža). Za svaki je mreža hiperparametara smislena i obrazložena. Konačni izbor obrazložen je prema rezultatu **i** rasipanju, interpretabilnosti, brzini, cijeni pogreške i jednostavnosti održavanja ([poglavlje 10](../book/poglavlja/10-odabir-modela.md)). |
 | Dobro | 4–5 | Tri vrste modela s pretraživanjem hiperparametara, ali obrazloženje se oslanja samo na najbolji prosjek ili je mreža hiperparametara proizvoljna. |
-| Dovoljno | 2–3 | Tri modela, ali s uglavnom zadanim hiperparametrima ili bez obrazloženja izbora; ili samo dvije vrste modela uz dobro obrazloženje. |
+| Dovoljno | 2–3 | Tri vrste modela, ali s uglavnom zadanim hiperparametrima ili bez obrazloženja izbora. |
 | Nedovoljno | 0–1 | Manje od tri modela ili tri inačice istog modela; izbor nije obrazložen ili je napravljen prema testnom skupu. |
 
 ### 3. Vrednovanje (5 bodova, I4)

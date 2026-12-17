@@ -1,10 +1,10 @@
 # Teme projektnog zadatka
 
-Odaberite jednu od deset tema. Teme 1–9 imaju zadane javne podatke koji su već uključeni u paket kolegija; tema 10 je vlastita tema uz odobrenje nastavnika.
+Odaberite jednu od deset tema. Teme 1–9 imaju zadane javne podatke koji se preuzimaju skriptom iz paketa kolegija; tema 10 je vlastita tema uz odobrenje nastavnika.
 
 Za svaku temu navedeni su inženjerski kontekst, podaci, zadatak, **minimalni zahtjevi** (bez njih projekt ne može dobiti prolazne bodove iz pripadnih kriterija [rubrike](rubrika.md)), prijedlozi **za odličnu ocjenu** i **zamke** koje su se pokazale najčešćima. Prijedlozi za odličnu ocjenu nisu obavezni popis: dovoljno je jedan ili dva provesti temeljito.
 
-Podaci se preuzimaju jednom naredbom iz korijena repozitorija (funkcije `ucitaj_*` to rade i same):
+Podaci se preuzimaju jednom naredbom iz korijena repozitorija (funkcije `ucitaj_*` to rade i same, ali za teme 1 i 9, koje takve funkcije nemaju, skriptu treba pokrenuti prije učitavanja):
 
 ```bash
 python podaci/skripte/dohvati.py plinska_turbina energija   # ili bez argumenata: svi skupovi
@@ -59,7 +59,7 @@ Sirovi podaci nalaze se u mapi `podaci/sirovi/<ključ>/`; put do nje daje `from 
 | `CO` | emisija CO [mg/m³] (cilj) | 0 do 44,1, medijan 1,7 |
 | `NOX` | emisija NOx [mg/m³] (cilj) | 25,9 do 119,9 |
 
-Za ovaj skup nema funkcije `ucitaj_*`; učitajte ga pandasom i dodajte stupac s godinom:
+Za ovaj skup nema funkcije `ucitaj_*`; najprije ga preuzmite naredbom `python podaci/skripte/dohvati.py plinska_turbina`, a zatim ga učitajte pandasom i dodajte stupac s godinom:
 
 ```python
 import pandas as pd
@@ -212,7 +212,7 @@ znacajke, stanje = ucitaj_hidrauliku()
 
 - Stanja su u pokusu mijenjana po unaprijed zadanom rasporedu, pa su ciklusi sa sličnim kombinacijama stanja skupljeni u vremenu. Uz slučajnu podjelu susjedni ciklusi završe u učenju i testu; usporedite rezultat s podjelom na blokove uzastopnih ciklusa i komentirajte razliku.
 - Stanja drugih komponenti nisu značajke: u uporabi ih ne znate, a koreliraju s ciljem zbog rasporeda pokusa.
-- Stanje hladnjaka mijenja se u cijelom skupu samo tri puta (tri uzastopna bloka ciklusa), a akumulatora dvanaest puta. Hladnjak je zato gotovo savršeno odvojiv već po temperaturi, ali dio te razlike može potjecati od vremena snimanja (zagrijavanje, okolina), a ne od stanja komponente. Ne zaključujte iz toga da je zadatak lak za sve komponente.
+- Stanje hladnjaka u cijelom skupu mijenja se samo dvaput (tri uzastopna bloka ciklusa), a akumulatora jedanaest puta (dvanaest blokova). Hladnjak je zato gotovo savršeno odvojiv već po temperaturi, ali dio te razlike može potjecati od vremena snimanja (zagrijavanje, okolina), a ne od stanja komponente. Ne zaključujte iz toga da je zadatak lak za sve komponente.
 
 **Poglavlja udžbenika:** [2](../book/poglavlja/02-priprema-podataka.md), [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [11](../book/poglavlja/11-grupiranje.md), [12](../book/poglavlja/12-pca.md).
 
@@ -327,7 +327,7 @@ signal = ucitaj_cwru(97)
 | `Y1` | toplinsko opterećenje [kWh/m²] (cilj) | 6,0 do 43,1 |
 | `Y2` | rashladno opterećenje [kWh/m²] (cilj) | 10,9 do 48,0 |
 
-Za ovaj skup nema funkcije `ucitaj_*`; učitajte ga pandasom (čitač `calamine` je već instaliran) i preimenujte stupce:
+Za ovaj skup nema funkcije `ucitaj_*`; najprije ga preuzmite naredbom `python podaci/skripte/dohvati.py energija`, a zatim ga učitajte pandasom (čitač `calamine` je već instaliran) i preimenujte stupce:
 
 ```python
 import pandas as pd
@@ -341,9 +341,9 @@ podaci.columns = ["kompaktnost", "povrsina_oplosja", "povrsina_zidova", "povrsin
 
 **Zadatak.** Regresija toplinskog i rashladnog opterećenja (dva odvojena modela ili jedan model s dva izlaza, uz obrazloženje).
 
-**Minimalni zahtjevi.** Zajednički zahtjevi za oba cilja; metrike MAE i RMSE u kWh/m² i *R*²; osnovni model (srednja vrijednost i linearna regresija); podjela koja odgovara primjeni (vidi zamke) i obrazloženje izbora; tumačenje utjecaja oblika i ostakljenja.
+**Minimalni zahtjevi.** Zajednički zahtjevi za oba cilja; metrike MAE i RMSE u kWh/m² i *R*²; osnovni model (srednja vrijednost i linearna regresija); podjela **po oblicima zgrade** (`GroupKFold`, grupa = jedinstvena kombinacija `X1`–`X5`), jer model treba procijeniti zgradu novog oblika (vidi zamke); tumačenje utjecaja oblika i ostakljenja.
 
-**Za odličnu ocjenu.** Usporedba slučajne podjele i podjele **po oblicima zgrade** (`GroupKFold`, grupa = jedinstvena kombinacija `X1`–`X5`) i rasprava što svaka od njih mjeri; kodiranje `X6` i `X8` kao kategorija naspram brojeva; grafovi djelomične ovisnosti s fizikalnim tumačenjem (zašto kompaktnija zgrada troši manje); procjena je li za ovaj zadatak ansambl uopće potreban ili je dovoljan jednostavniji model.
+**Za odličnu ocjenu.** Usporedba sa slučajnom podjelom i rasprava što svaka od njih mjeri; kodiranje `X6` i `X8` kao kategorija naspram brojeva; grafovi djelomične ovisnosti s fizikalnim tumačenjem (zašto kompaktnija zgrada troši manje); procjena je li za ovaj zadatak ansambl uopće potreban ili je dovoljan jednostavniji model.
 
 **Zamke.**
 

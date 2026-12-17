@@ -300,7 +300,7 @@ SNIMKE_CWRU = pd.DataFrame(
     ],
     columns=["snimka", "stanje", "promjer_ostecenja_in", "opterecenje_hp", "brzina_min"],
 )
-"""Popis preuzetih snimki: stanje ležaja, promjer oštećenja [in], opterećenje [HP], brzina [min⁻¹].
+"""Popis preuzetih snimki: stanje ležaja, promjer oštećenja [in], opterećenje [KS], brzina [min⁻¹].
 
 Brzine su iz datoteka (za 98 i 99, koje je nemaju, iz tablice izvora).
 
