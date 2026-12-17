@@ -341,7 +341,7 @@ podaci.columns = ["kompaktnost", "povrsina_oplosja", "povrsina_zidova", "povrsin
 
 **Zadatak.** Regresija toplinskog i rashladnog opterećenja (dva odvojena modela ili jedan model s dva izlaza, uz obrazloženje).
 
-**Minimalni zahtjevi.** Zajednički zahtjevi za oba cilja; metrike MAE i RMSE u kWh/m² i *R*²; osnovni model (srednja vrijednost i linearna regresija); podjela **po oblicima zgrade** (`GroupKFold`, grupa = jedinstvena kombinacija `X1`–`X5`), jer model treba procijeniti zgradu novog oblika (vidi zamke); tumačenje utjecaja oblika i ostakljenja.
+**Minimalni zahtjevi.** Zajednički zahtjevi za oba cilja; metrike MAE i RMSE u kWh/m² i *R*²; osnovni model (srednja vrijednost i linearna regresija); testni skup i unakrsna validacija **po oblicima zgrade** (`GroupShuffleSplit`, npr. 2–3 oblika za test, i `GroupKFold`; grupa = jedinstvena kombinacija `X1`–`X5`), jer model treba procijeniti zgradu novog oblika (vidi zamke); tumačenje utjecaja oblika i ostakljenja.
 
 **Za odličnu ocjenu.** Usporedba sa slučajnom podjelom i rasprava što svaka od njih mjeri; kodiranje `X6` i `X8` kao kategorija naspram brojeva; grafovi djelomične ovisnosti s fizikalnim tumačenjem (zašto kompaktnija zgrada troši manje); procjena je li za ovaj zadatak ansambl uopće potreban ili je dovoljan jednostavniji model.
 

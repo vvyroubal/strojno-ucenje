@@ -55,9 +55,9 @@ Najjednostavnije rješenje i njegov rezultat.
 Barem tri vrste modela, mreže hiperparametara, metrika i način validacije, tablica i dijagram pravokutnika.
 
 - Za svaki kandidat: zašto je uvršten (što očekujete s obzirom na podatke) i koja je mreža hiperparametara pretraživana.
-- Metrika (`scoring`) i način validacije: vrsta unakrsne validacije, broj dijelova, grupe, sjeme; po mogućnosti ugniježđena unakrsna validacija.
-- **Tablica** s prosjekom i standardnom devijacijom metrike po dijelovima za sve kandidate i osnovni model, po potrebi i vrijeme učenja.
-- **Dijagram pravokutnika** rezultata po dijelovima za sve kandidate.
+- Metrika (`scoring`) i način validacije: vrsta unakrsne validacije, broj preklopa, grupe, sjeme; po mogućnosti ugniježđena unakrsna validacija.
+- **Tablica** s prosjekom i standardnom devijacijom metrike po preklopima za sve kandidate i osnovni model, po potrebi i vrijeme učenja.
+- **Dijagram pravokutnika** rezultata po preklopima za sve kandidate.
 - Kratki komentar: koje su razlike veće od rasipanja, a koje nisu.
 
 ## 6. Odabrani model (≈ 0,5 stranice)

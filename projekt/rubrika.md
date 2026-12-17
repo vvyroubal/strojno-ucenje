@@ -40,8 +40,8 @@ Projekt nosi **30 bodova**. Ocjenjuje se šest kriterija; za svaki su opisane č
 
 | Razina | Bodovi | Opis |
 |---|---|---|
-| Odlično | 5 | Metrika odgovara problemu i cijeni pogrešaka i obrazložena je. Hiperparametri i modeli uspoređeni su unakrsnom validacijom na skupu za učenje, uz prosjek i rasipanje po dijelovima (tablica i dijagram pravokutnika). Svi modeli uspoređeni su s osnovnim modelom. Testni skup korišten je jednom, a rezultat je uspoređen s procjenom iz validacije. |
-| Dobro | 4 | Ispravan postupak, ali bez rasipanja po dijelovima ili bez usporedbe testnog rezultata s validacijom; ili metrika je primjerena, ali nije obrazložena. |
+| Odlično | 5 | Metrika odgovara problemu i cijeni pogrešaka i obrazložena je. Hiperparametri i modeli uspoređeni su unakrsnom validacijom na skupu za učenje, uz prosjek i rasipanje po preklopima (tablica i dijagram pravokutnika). Svi modeli uspoređeni su s osnovnim modelom. Testni skup korišten je jednom, a rezultat je uspoređen s procjenom iz validacije. |
+| Dobro | 4 | Ispravan postupak, ali bez rasipanja po preklopima ili bez usporedbe testnog rezultata s validacijom; ili metrika je primjerena, ali nije obrazložena. |
 | Dovoljno | 2–3 | Jedna podjela na učenje i validaciju umjesto unakrsne validacije; ili osnovni model nedostaje; ili metrika je djelomično neprimjerena (npr. samo točnost uz neuravnotežene razrede, uz još jednu primjerenu metriku). |
 | Nedovoljno | 0–1 | Neprimjerena metrika; testni skup korišten za odabir modela ili praga; rezultat na skupu za učenje izvješten kao procjena uspješnosti. |
 
