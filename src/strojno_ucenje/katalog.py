@@ -58,7 +58,7 @@ KATALOG: dict[str, Skup] = {s.kljuc: s for s in [
         stranica="https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
         licenca="CC BY 4.0",
         citat="Yeh, I. (1998). Concrete Compressive Strength [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PK67",
-        tjedni="3, 4, 9",
+        tjedni="3, 4, 9, 10",
         url="https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
     ),
     Skup(
@@ -132,11 +132,11 @@ KATALOG: dict[str, Skup] = {s.kljuc: s for s in [
         stranica="https://engineering.case.edu/bearingdatacenter",
         licenca="nije izričito navedena (javno objavljeno za istraživanje, obavezno citiranje)",
         citat="Case Western Reserve University Bearing Data Center. Seeded Fault Test Data. https://engineering.case.edu/bearingdatacenter",
-        tjedni="8, 15",
+        tjedni="8, 14, 15",
         zrcaliti=False,
         zasebne=tuple((f"{n}.mat", f"https://engineering.case.edu/sites/default/files/{n}.mat")
                       for n in (97, 98, 99, 100, 105, 118, 130, 209, 222, 234)),
-        napomena="Odabrane datoteke pogonske strane: ispravan ležaj pri opterećenju 0–3 HP (97–100, uzorkovano s 48 kHz; `ucitaj_cwru` preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP.",
+        napomena="Odabrane datoteke pogonske strane: ispravan ležaj pri opterećenju 0–3 KS (97–100, uzorkovano s 48 kHz; `ucitaj_cwru` preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 KS.",
     ),
     Skup(
         kljuc="kolektor",

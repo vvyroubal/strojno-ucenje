@@ -94,7 +94,7 @@ podaci = pd.concat(dijelovi, ignore_index=True)
 
 **Inženjerski kontekst.** Kotrljajući ležajevi jedan su od najčešćih uzroka zastoja rotacijskih strojeva. Vibracijska dijagnostika ne pita samo „je li ležaj oštećen”, nego i „što je oštećeno”: unutarnji prsten, vanjski prsten ili kotrljajuće tijelo. O odgovoru ovise hitnost i opseg popravka.
 
-**Podaci.** *CWRU Bearing Data* (Case Western Reserve University Bearing Data Center), ključ `cwru`. Licenca nije izričito navedena; podaci su javno objavljeni za istraživanje i **obavezno se citiraju**. Paket sadrži deset snimki akcelerometra na pogonskoj strani motora (12 kHz, ležaj SKF 6205): ispravan ležaj pri opterećenju 0–3 HP (snimke 97–100, 5–10 s; izvorno uzorkovane s 48 kHz, `ucitaj_cwru` ih preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 HP (po oko 10 s). Popis snimki s oznakama je tablica `SNIMKE_CWRU`, a signal jedne snimke daje funkcija `ucitaj_cwru`:
+**Podaci.** *CWRU Bearing Data* (Case Western Reserve University Bearing Data Center), ključ `cwru`. Licenca nije izričito navedena; podaci su javno objavljeni za istraživanje i **obavezno se citiraju**. Paket sadrži deset snimki akcelerometra na pogonskoj strani motora (12 kHz, ležaj SKF 6205): ispravan ležaj pri opterećenju 0–3 KS (snimke 97–100, 5–10 s; izvorno uzorkovane s 48 kHz, `ucitaj_cwru` ih preuzorkuje na 12 kHz) i kvarovi unutarnjeg prstena, kuglice i vanjskog prstena promjera 0,007 in (105, 118, 130) i 0,021 in (209, 222, 234) pri 0 KS (po oko 10 s). Popis snimki s oznakama je tablica `SNIMKE_CWRU`, a signal jedne snimke daje funkcija `ucitaj_cwru`:
 
 ```python
 from strojno_ucenje.podaci import SNIMKE_CWRU, FREKVENCIJA_CWRU, ucitaj_cwru
@@ -107,7 +107,7 @@ SNIMKE_CWRU                    # snimka, stanje, promjer_ostecenja_in, opterecen
 
 **Minimalni zahtjevi.** Zajednički zahtjevi; prozori bez preklapanja (npr. 2048 uzoraka); podjela **po vremenu unutar svake snimke** (npr. prvih 70 % prozora svake snimke za učenje, ostatak za test); metrike: matrica zabune, makro-F1 i odziv po razredima; osnovni model (`DummyClassifier` i plitko stablo na RMS-u i kurtozi).
 
-**Za odličnu ocjenu.** Značajke iz spektra ili ovojnice signala oko karakterističnih frekvencija kvara (u opisu tablice `SNIMKE_CWRU`) i usporedba s vremenskim značajkama; test **generalizacije na drugu veličinu oštećenja** (učenje na 0,007 in, test na 0,021 in) ili na drugo opterećenje; dodatne snimke s izvorne stranice (npr. oštećenja 0,014 in ili kvarovi pri 1–3 HP, učitavanje funkcijom `scipy.io.loadmat`); analiza utjecaja duljine prozora.
+**Za odličnu ocjenu.** Značajke iz spektra ili ovojnice signala oko karakterističnih frekvencija kvara (u opisu tablice `SNIMKE_CWRU`) i usporedba s vremenskim značajkama; test **generalizacije na drugu veličinu oštećenja** (učenje na 0,007 in, test na 0,021 in) ili na drugo opterećenje; dodatne snimke s izvorne stranice (npr. oštećenja 0,014 in ili kvarovi pri 1–3 KS, učitavanje funkcijom `scipy.io.loadmat`); analiza utjecaja duljine prozora.
 
 **Zamke.**
 
@@ -281,7 +281,7 @@ X, y, grupe = ucitaj_kolektor(visina=256, sirina=96)
 
 **Inženjerski kontekst.** Kod novog stroja nema snimki kvarova, ali ima mnogo snimki ispravnog rada. Detektor anomalija uči samo „kako izgleda normalno” i diže alarm kad se vibracije od toga udalje. Cijena lažnog alarma (nepotrebno zaustavljanje) i propuštenog kvara (lom ležaja) određuje prag.
 
-**Podaci.** *CWRU Bearing Data*, ključ `cwru`, isti kao u temi 2 (licenca nije izričito navedena; obavezno citiranje). Za učenje detektora na raspolaganju su četiri snimke ispravnog ležaja pri opterećenju 0–3 HP (97–100), a šest snimki s kvarom (105, 118, 130, 209, 222, 234) služi **samo za vrednovanje**.
+**Podaci.** *CWRU Bearing Data*, ključ `cwru`, isti kao u temi 2 (licenca nije izričito navedena; obavezno citiranje). Za učenje detektora na raspolaganju su četiri snimke ispravnog ležaja pri opterećenju 0–3 KS (97–100), a šest snimki s kvarom (105, 118, 130, 209, 222, 234) služi **samo za vrednovanje**.
 
 ```python
 from strojno_ucenje.podaci import SNIMKE_CWRU, FREKVENCIJA_CWRU, ucitaj_cwru
@@ -294,14 +294,14 @@ signal = ucitaj_cwru(97)
 
 **Minimalni zahtjevi.** Zajednički zahtjevi, pri čemu su tri vrste modela npr. statističko pravilo (3*σ* ili Mahalanobisova udaljenost), Isolation Forest i autoenkoder ili One-Class SVM; podjela **po snimkama** (učenje na dijelu ispravnih snimki, test na preostalim ispravnim snimkama i svim snimkama s kvarom) ili po vremenu; metrike stopa lažnih alarma i stopa otkrivanja; prag određen **samo iz ispravnih podataka za učenje** (npr. percentil).
 
-**Za odličnu ocjenu.** Ispitivanje generalizacije na neviđeno opterećenje (učenje na 0 i 1 HP, test na 2 i 3 HP i obrnuto) i objašnjenje razlike; pravilo potvrde alarma (npr. *k* od *n* uzastopnih prozora) i procjena vremena do otkrivanja; usporedba značajki u vremenskoj i frekvencijskoj domeni; dodatne snimke s izvorne stranice (npr. kvarovi promjera 0,014 in ili kvarovi pri 1–3 HP) uz `scipy.io.loadmat`; procjena očekivanog troška uz pretpostavljene cijene.
+**Za odličnu ocjenu.** Ispitivanje generalizacije na neviđeno opterećenje (učenje na 0 i 1 KS, test na 2 i 3 KS i obrnuto) i objašnjenje razlike; pravilo potvrde alarma (npr. *k* od *n* uzastopnih prozora) i procjena vremena do otkrivanja; usporedba značajki u vremenskoj i frekvencijskoj domeni; dodatne snimke s izvorne stranice (npr. kvarovi promjera 0,014 in ili kvarovi pri 1–3 KS) uz `scipy.io.loadmat`; procjena očekivanog troška uz pretpostavljene cijene.
 
 **Zamke.**
 
 - Prag odabran tako da „najbolje razdvaja” testne kvarove znači da ste kvarove koristili za učenje; to više nije detekcija anomalija.
 - Skaler i detektor uče se samo na ispravnim prozorima iz skupa za učenje.
 - Slučajna podjela prozora ispravnih snimki daje nerealno malo lažnih alarma.
-- Svi kvarovi u paketu snimljeni su pri 0 HP; rezultat otkrivanja zato ne govori ništa o drugim opterećenjima. Navedite to u ograničenjima.
+- Svi kvarovi u paketu snimljeni su pri 0 KS; rezultat otkrivanja zato ne govori ništa o drugim opterećenjima. Navedite to u ograničenjima.
 - Ova tema se oslanja na primjer iz poglavlja 15; ponavljanje tog primjera nije dovoljno. Projekt mora odgovoriti na vlastito pitanje (npr. generalizacija, pravilo potvrde, cijena pogreške).
 
 **Poglavlja udžbenika:** [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [12](../book/poglavlja/12-pca.md), [13](../book/poglavlja/13-neuronske-mreze.md), [15](../book/poglavlja/15-anomalije.md).
