@@ -275,7 +275,7 @@ X, y, grupe = ucitaj_kolektor(visina=256, sirina=96)
 
 **Poglavlja udžbenika:** [10](../book/poglavlja/10-odabir-modela.md), [13](../book/poglavlja/13-neuronske-mreze.md), [14](../book/poglavlja/14-cnn.md) (primjer na skupu KolektorSDD).
 
-**Raspored.** Tema se oslanja na poglavlja 13 i 14, koja se po rasporedu obrađuju u 13. i 14. tjednu, a projekt se predaje u 14. tjednu. Ako odaberete ovu temu, oba poglavlja i vježbe 13 i 14 pročitajte i riješite unaprijed, odmah nakon odabira teme.
+**Raspored.** Tema se oslanja na poglavlja 13 i 14, koja se po rasporedu obrađuju u 13. i 14. tjednu, a projekt se predaje u 14. tjednu. Ako odaberete ovu temu, pročitajte oba poglavlja i riješite vježbe 13 i 14 unaprijed, odmah nakon odabira teme.
 
 ---
 
@@ -308,7 +308,7 @@ signal = ucitaj_cwru(97)
 
 **Poglavlja udžbenika:** [8](../book/poglavlja/08-ansambli.md), [10](../book/poglavlja/10-odabir-modela.md), [12](../book/poglavlja/12-pca.md), [13](../book/poglavlja/13-neuronske-mreze.md), [15](../book/poglavlja/15-anomalije.md).
 
-**Raspored.** Tema se oslanja na poglavlje 15, koje se po rasporedu obrađuje u 15. tjednu, nakon predaje projekta, te na poglavlje 13 (autoenkoder). Ako odaberete ovu temu, poglavlje 15 i vježbu 15 pročitajte i riješite unaprijed, odmah nakon odabira teme.
+**Raspored.** Tema se oslanja na poglavlje 15, koje se po rasporedu obrađuje u 15. tjednu, nakon predaje projekta, te na poglavlje 13 (Keras i učenje mreže, potrebni za autoenkoder). Ako odaberete ovu temu, poglavlje 15 i vježbu 15 pročitajte i riješite unaprijed, odmah nakon odabira teme.
 
 ---
 
